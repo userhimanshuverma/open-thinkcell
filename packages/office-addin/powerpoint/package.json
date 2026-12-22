@@ -1,0 +1,8 @@
+{
+  "name": "@open-thinkcell/office-addin-powerpoint",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PowerPoint Office Add-in placeholder for open-thinkcell",
+  "main": "./src/index.ts"
+}

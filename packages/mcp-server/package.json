@@ -1,0 +1,8 @@
+{
+  "name": "@open-thinkcell/mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Model Context Protocol (MCP) server placeholder for open-thinkcell",
+  "main": "./src/index.ts"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "revenue-growth-cagr",
+  "title": "3-Year Revenue Walk and Compound Annual Growth",
+  "subtitle": "2020 to 2023",
+  "totalMode": "calculated",
+  "steps": [
+    {
+      "id": "rev-2020",
+      "label": "2020 Revenue",
+      "kind": "start",
+      "value": 100.0,
+      "format": "${val}M"
+    },
+    {
+      "id": "growth-2021",
+      "label": "2021 Growth",
+      "kind": "delta",
+      "value": 20.0,
+      "format": "+${val}M"
+    },
+    {
+      "id": "growth-2022",
+      "label": "2022 Growth",
+      "kind": "delta",
+      "value": 15.0,
+      "format": "+${val}M"
+    },
+    {
+      "id": "growth-2023",
+      "label": "2023 Growth",
+      "kind": "delta",
+      "value": 18.0,
+      "format": "+${val}M"
+    },
+    {
+      "id": "rev-2023",
+      "label": "2023 Revenue",
+      "kind": "total",
+      "format": "${val}M"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "cagr-arrow-1",
+      "kind": "cagr_arrow",
+      "fromStepId": "rev-2020",
+      "toStepId": "rev-2023",
+      "periods": 3
+    }
+  ],
+  "options": {
+    "orientation": "vertical",
+    "showConnectors": true,
+    "barPadding": 0.28
+  }
+}

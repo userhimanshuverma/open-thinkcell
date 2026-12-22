@@ -1,0 +1,8 @@
+{
+  "name": "@open-thinkcell/renderer-svg",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SVG renderer placeholder for open-thinkcell SceneGraph",
+  "main": "./src/index.ts"
+}

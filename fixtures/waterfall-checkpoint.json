@@ -1,0 +1,56 @@
+{
+  "id": "audited-net-income-bridge",
+  "title": "Audited Net Income Bridge (Checkpoint Mode)",
+  "subtitle": "in EUR thousands",
+  "totalMode": "checkpoint",
+  "steps": [
+    {
+      "id": "revenue-gross",
+      "label": "Gross Revenue",
+      "kind": "start",
+      "value": 500.0,
+      "format": "€{val}k"
+    },
+    {
+      "id": "returns",
+      "label": "Returns & Allowances",
+      "kind": "delta",
+      "value": -45.0,
+      "format": "-€{val}k"
+    },
+    {
+      "id": "net-revenue",
+      "label": "Net Revenue Checkpoint",
+      "kind": "subtotal",
+      "value": 455.0,
+      "format": "€{val}k"
+    },
+    {
+      "id": "operating-costs",
+      "label": "Operating Expenses",
+      "kind": "delta",
+      "value": -210.0,
+      "format": "-€{val}k"
+    },
+    {
+      "id": "tax-impact",
+      "label": "Taxes",
+      "kind": "delta",
+      "value": -65.0,
+      "format": "-€{val}k"
+    },
+    {
+      "id": "net-income-final",
+      "label": "Reported Net Income",
+      "kind": "total",
+      "value": 180.0,
+      "format": "€{val}k"
+    }
+  ],
+  "annotations": [],
+  "options": {
+    "orientation": "vertical",
+    "showConnectors": true,
+    "barPadding": 0.2
+  }
+}

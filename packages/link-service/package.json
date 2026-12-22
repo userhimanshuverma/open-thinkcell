@@ -1,0 +1,8 @@
+{
+  "name": "@open-thinkcell/link-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chart Link Service placeholder for open-thinkcell",
+  "main": "./src/index.ts"
+}

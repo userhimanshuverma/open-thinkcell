@@ -1,0 +1,7 @@
+packages:
+  - 'packages/*'
+  - 'packages/renderers/*'
+  - 'packages/office-addin/*'
+
+allowBuilds:
+  esbuild: true

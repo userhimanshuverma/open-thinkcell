@@ -1,0 +1,8 @@
+{
+  "name": "@open-thinkcell/renderer-pptx",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PPTX renderer placeholder for open-thinkcell SceneGraph",
+  "main": "./src/index.ts"
+}

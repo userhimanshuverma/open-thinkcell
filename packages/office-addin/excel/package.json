@@ -1,0 +1,8 @@
+{
+  "name": "@open-thinkcell/office-addin-excel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Excel Office Add-in placeholder for open-thinkcell",
+  "main": "./src/index.ts"
+}
