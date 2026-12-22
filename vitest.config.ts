@@ -10,6 +10,7 @@ export default defineConfig({
       "@open-thinkcell/contracts": path.resolve(__dirname, "packages/contracts/src/index.ts"),
       "@open-thinkcell/core": path.resolve(__dirname, "packages/core/src/index.ts"),
       "@open-thinkcell/renderer-svg": path.resolve(__dirname, "packages/renderers/svg/src/index.ts"),
+      "@open-thinkcell/renderer-pptx": path.resolve(__dirname, "packages/renderers/pptx/src/index.ts"),
     },
   },
   test: {

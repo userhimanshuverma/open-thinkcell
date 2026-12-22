@@ -8,10 +8,12 @@
     "build": "pnpm -r run --if-present build",
     "typecheck": "pnpm -r run --if-present typecheck && tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "render:fixtures": "pnpm --filter @open-thinkcell/renderer-svg run build && node packages/renderers/svg/dist/cli.js"
+    "render:fixtures": "pnpm --filter @open-thinkcell/renderer-svg run build && node packages/renderers/svg/dist/cli.js",
+    "render:pptx": "pnpm --filter @open-thinkcell/renderer-pptx run build && node packages/renderers/pptx/dist/cli.js"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "jszip": "^3.10.1",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0"
   }

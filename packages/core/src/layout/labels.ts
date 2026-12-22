@@ -50,7 +50,11 @@ export function formatStepValue(
   customFormat?: string
 ): string {
   if (customFormat) {
-    return customFormat.replace("{val}", value.toString());
+    const valString =
+      value < 0 && customFormat.includes("-")
+        ? Math.abs(value).toString()
+        : value.toString();
+    return customFormat.replace("{val}", valString);
   }
 
   const absVal = Math.abs(value);

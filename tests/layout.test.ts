@@ -4,6 +4,7 @@ import {
   computeWaterfallLayout,
   placeLabels,
   checkIntersection,
+  formatStepValue,
 } from "@open-thinkcell/core";
 import type { WaterfallSpec } from "@open-thinkcell/contracts";
 
@@ -111,5 +112,11 @@ describe("Layout: Labels & Collision", () => {
     expect(valueLabels[0].text).toBe("100");
     expect(valueLabels[1].text).toBe("+40");
     expect(valueLabels[2].text).toBe("140");
+  });
+
+  it("should not double-minus format when custom template contains a minus sign", () => {
+    expect(formatStepValue(-14.2, "delta", "-${val}M")).toBe("-$14.2M");
+    expect(formatStepValue(-45.0, "delta", "-€{val}k")).toBe("-€45k");
+    expect(formatStepValue(35.5, "delta", "+${val}M")).toBe("+$35.5M");
   });
 });
