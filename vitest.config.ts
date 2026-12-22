@@ -9,6 +9,7 @@ export default defineConfig({
     alias: {
       "@open-thinkcell/contracts": path.resolve(__dirname, "packages/contracts/src/index.ts"),
       "@open-thinkcell/core": path.resolve(__dirname, "packages/core/src/index.ts"),
+      "@open-thinkcell/renderer-svg": path.resolve(__dirname, "packages/renderers/svg/src/index.ts"),
     },
   },
   test: {

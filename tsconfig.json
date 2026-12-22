@@ -6,8 +6,9 @@
     "baseUrl": ".",
     "paths": {
       "@open-thinkcell/contracts": ["packages/contracts/src/index.ts"],
-      "@open-thinkcell/core": ["packages/core/src/index.ts"]
+      "@open-thinkcell/core": ["packages/core/src/index.ts"],
+      "@open-thinkcell/renderer-svg": ["packages/renderers/svg/src/index.ts"]
     }
   },
-  "include": ["tests/**/*", "fixtures/**/*", "packages/*/src/**/*"]
+  "include": ["tests/**/*", "fixtures/**/*", "packages/*/src/**/*", "packages/renderers/*/src/**/*"]
 }

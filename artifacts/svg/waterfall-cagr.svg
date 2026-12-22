@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720pt" height="405pt" viewBox="0 0 720 405" data-chart-id="revenue-growth-cagr">
+  <g id="scene-root" data-role="container" data-chart-id="revenue-growth-cagr">
+    <g id="group-axes" data-role="container" data-group="axes">
+      <line id="axis-zero" data-role="axis" x1="40" y1="355" x2="680" y2="355" fill="none" stroke="#D1D5DB" stroke-width="1" />
+      <line id="axis-category" data-role="axis" x1="40" y1="355" x2="680" y2="355" fill="none" stroke="#9CA3AF" stroke-width="1" />
+    </g>
+    <g id="group-connectors" data-role="container" data-group="connectors">
+      <line id="conn-rev-2020-growth-2021" data-role="connector" x1="150.08" y1="182.85" x2="185.92" y2="182.85" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,3" />
+      <line id="conn-growth-2021-growth-2022" data-role="connector" x1="278.08" y1="148.42" x2="313.92" y2="148.42" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,3" />
+      <line id="conn-growth-2022-growth-2023" data-role="connector" x1="406.08" y1="122.59" x2="441.92" y2="122.59" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,3" />
+      <line id="conn-growth-2023-rev-2023" data-role="connector" x1="534.08" y1="91.61" x2="569.92" y2="91.61" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,3" />
+    </g>
+    <g id="group-columns" data-role="container" data-group="columns">
+      <rect id="col-rev-2020" data-role="column" data-step-id="rev-2020" x="57.92" y="182.85" width="92.16" height="172.15" rx="1" ry="1" fill="#2563EB" stroke="#2563EB" stroke-width="1" />
+      <rect id="col-growth-2021" data-role="column" data-step-id="growth-2021" x="185.92" y="148.42" width="92.16" height="34.43" rx="1" ry="1" fill="#16A34A" stroke="#16A34A" stroke-width="1" />
+      <rect id="col-growth-2022" data-role="column" data-step-id="growth-2022" x="313.92" y="122.59" width="92.16" height="25.82" rx="1" ry="1" fill="#16A34A" stroke="#16A34A" stroke-width="1" />
+      <rect id="col-growth-2023" data-role="column" data-step-id="growth-2023" x="441.92" y="91.61" width="92.16" height="30.99" rx="1" ry="1" fill="#16A34A" stroke="#16A34A" stroke-width="1" />
+      <rect id="col-rev-2023" data-role="column" data-step-id="rev-2023" x="569.92" y="91.61" width="92.16" height="263.39" rx="1" ry="1" fill="#1E40AF" stroke="#1E40AF" stroke-width="1" />
+    </g>
+    <g id="group-annotations" data-role="container" data-group="annotations">
+      <g id="ann-arrow-cagr-arrow-1" data-role="annotation" data-annotation-id="cagr-arrow-1">
+        <line x1="104" y1="67.61" x2="616" y2="67.61" stroke="#2563EB" stroke-width="1.5" />
+        <polygon points="616,67.61 611.67,70.11 611.67,65.11" fill="#2563EB" />
+      </g>
+      <text id="ann-text-cagr-arrow-1" data-role="annotation" data-annotation-id="cagr-arrow-1" x="360" y="63.61" fill="#2563EB" font-family="Arial, sans-serif" font-size="10px" font-weight="bold" text-anchor="middle" dominant-baseline="alphabetic">+15.2% p.a.</text>
+    </g>
+    <g id="group-labels" data-role="container" data-group="labels">
+      <text id="label-value-rev-2020" data-role="label" data-step-id="rev-2020" x="104" y="178.85" fill="#1F2937" font-family="Arial, sans-serif" font-size="11px" font-weight="bold" text-anchor="middle" dominant-baseline="alphabetic">$100M</text>
+      <text id="label-cat-rev-2020" data-role="label" data-step-id="rev-2020" x="104" y="369" fill="#4B5563" font-family="Arial, sans-serif" font-size="11px" text-anchor="middle" dominant-baseline="hanging">2020 Revenue</text>
+      <text id="label-value-growth-2021" data-role="label" data-step-id="growth-2021" x="232" y="144.42" fill="#1F2937" font-family="Arial, sans-serif" font-size="11px" font-weight="bold" text-anchor="middle" dominant-baseline="alphabetic">+$20M</text>
+      <text id="label-cat-growth-2021" data-role="label" data-step-id="growth-2021" x="232" y="369" fill="#4B5563" font-family="Arial, sans-serif" font-size="11px" text-anchor="middle" dominant-baseline="hanging">2021 Growth</text>
+      <text id="label-value-growth-2022" data-role="label" data-step-id="growth-2022" x="360" y="118.59" fill="#1F2937" font-family="Arial, sans-serif" font-size="11px" font-weight="bold" text-anchor="middle" dominant-baseline="alphabetic">+$15M</text>
+      <text id="label-cat-growth-2022" data-role="label" data-step-id="growth-2022" x="360" y="369" fill="#4B5563" font-family="Arial, sans-serif" font-size="11px" text-anchor="middle" dominant-baseline="hanging">2022 Growth</text>
+      <text id="label-value-growth-2023" data-role="label" data-step-id="growth-2023" x="488" y="87.61" fill="#1F2937" font-family="Arial, sans-serif" font-size="11px" font-weight="bold" text-anchor="middle" dominant-baseline="alphabetic">+$18M</text>
+      <text id="label-cat-growth-2023" data-role="label" data-step-id="growth-2023" x="488" y="369" fill="#4B5563" font-family="Arial, sans-serif" font-size="11px" text-anchor="middle" dominant-baseline="hanging">2023 Growth</text>
+      <text id="label-value-rev-2023" data-role="label" data-step-id="rev-2023" x="616" y="87.61" fill="#1F2937" font-family="Arial, sans-serif" font-size="11px" font-weight="bold" text-anchor="middle" dominant-baseline="alphabetic">$153M</text>
+      <text id="label-cat-rev-2023" data-role="label" data-step-id="rev-2023" x="616" y="369" fill="#4B5563" font-family="Arial, sans-serif" font-size="11px" text-anchor="middle" dominant-baseline="hanging">2023 Revenue</text>
+    </g>
+  </g>
+</svg>
