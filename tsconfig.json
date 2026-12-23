@@ -15,7 +15,8 @@
       "@open-thinkcell/office-addin-shared": ["packages/office-addin/shared/src/index.ts"],
       "@open-thinkcell/office-addin-excel": ["packages/office-addin/excel/src/index.ts"],
       "@open-thinkcell/office-addin-powerpoint": ["packages/office-addin/powerpoint/src/index.ts"],
-      "@open-thinkcell/mcp-server": ["packages/mcp-server/src/index.ts"]
+      "@open-thinkcell/mcp-server": ["packages/mcp-server/src/index.ts"],
+      "@open-thinkcell/link-service": ["packages/link-service/src/index.ts"]
     }
   },
   "include": ["tests/**/*", "fixtures/**/*", "packages/*/src/**/*", "packages/renderers/*/src/**/*", "packages/office-addin/*/src/**/*"]

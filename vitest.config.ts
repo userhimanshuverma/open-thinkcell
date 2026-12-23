@@ -16,6 +16,7 @@ export default defineConfig({
       "@open-thinkcell/office-addin-excel": path.resolve(__dirname, "packages/office-addin/excel/src/index.ts"),
       "@open-thinkcell/office-addin-powerpoint": path.resolve(__dirname, "packages/office-addin/powerpoint/src/index.ts"),
       "@open-thinkcell/mcp-server": path.resolve(__dirname, "packages/mcp-server/src/index.ts"),
+      "@open-thinkcell/link-service": path.resolve(__dirname, "packages/link-service/src/index.ts"),
     },
   },
   test: {

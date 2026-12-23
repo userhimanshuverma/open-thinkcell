@@ -23,6 +23,8 @@
       <rect id="col-fy23-result" data-role="column" data-step-id="fy23-result" x="600" y="128.04" width="68.57" height="226.96" rx="1" ry="1" fill="#1E40AF" stroke="#1E40AF" stroke-width="1" />
     </g>
     <g id="group-annotations" data-role="container" data-group="annotations">
+      <line id="ann-guide-from-ann-level-diff" data-role="annotation" data-annotation-id="ann-level-diff" x1="85.71" y1="172.83" x2="85.71" y2="67.61" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="2,2" />
+      <line id="ann-guide-to-ann-level-diff" data-role="annotation" data-annotation-id="ann-level-diff" x1="634.29" y1="128.04" x2="634.29" y2="67.61" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="2,2" />
       <g id="ann-arrow-ann-level-diff" data-role="annotation" data-annotation-id="ann-level-diff">
         <line x1="85.71" y1="67.61" x2="634.29" y2="67.61" stroke="#2563EB" stroke-width="1.5" />
         <polygon points="634.29,67.61 629.96,70.11 629.96,65.11" fill="#2563EB" />

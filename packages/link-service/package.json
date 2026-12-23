@@ -3,6 +3,25 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Chart Link Service placeholder for open-thinkcell",
-  "main": "./src/index.ts"
+  "description": "Conflict-aware synchronization and reconciliation engine for open-thinkcell",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@open-thinkcell/contracts": "workspace:*",
+    "@open-thinkcell/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
 }

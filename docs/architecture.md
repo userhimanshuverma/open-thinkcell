@@ -92,3 +92,32 @@ Open-ThinkCell explicitly models `totalMode` as an enum: `"checkpoint" | "calcul
   - Floating columns that begin at the previous step's end value ($\text{startValue} = \text{runningTotal}_{i-1}$) and terminate at $\text{startValue} + \text{delta}$.
 - **Connector Lines**:
   - Horizontal dashed lines that connect the top/bottom of column $i$ to the baseline of column $i+1$.
+
+---
+
+## 4. Synchronization & Conflict Resolution Engine
+
+The `@open-thinkcell/link-service` engine manages bi-directional data flow between Excel source ranges and presentation charts:
+
+### Sync Classifications
+- `synced`: Source `dataHash` matches link record; downstream presentation matches `specSnapshot`.
+- `stale`: Excel source has been modified (`dataHash` diverged); presentation remains unchanged.
+- `modified_downstream`: Presentation styling, labels, or steps diverged; source unchanged.
+- `conflict`: Both Excel source data and presentation chart were modified since `lastSyncedAt`.
+- `missing_source`: Source workbook cannot be accessed or is locked. Offline reconstruction reconstructs the chart from `specSnapshot`.
+- `detached`: Link is in `manual` or `excel_snapshot` mode and intentionally does not track live source changes.
+
+### Resolution Strategies
+- `keep_presentation`: Accepts presentation edits as the source of truth, updating `specSnapshot`.
+- `accept_source`: Re-reads source data from Excel and overwrites presentation chart values.
+- `merge_preserving_theme`: Merges fresh numbers from Excel while preserving manual downstream styling, color overrides, custom titles, and annotations.
+
+---
+
+## 5. Multi-Chart Architecture
+
+Open-ThinkCell supports three primary enterprise chart paradigms under unified Zod schemas and deterministic layout engines:
+1. **Waterfall (`WaterfallSpec`)**: Bridge walks with calculated and checkpoint subtotal/total semantics.
+2. **Marimekko (`MekkoSpec`)**: Variable-width stacked bar chart mapping market size (width) and segment share (height).
+3. **Gantt (`GanttSpec`)**: Project scheduling timeline with tasks, progress bars, milestones, and finish-to-start dependencies.
+

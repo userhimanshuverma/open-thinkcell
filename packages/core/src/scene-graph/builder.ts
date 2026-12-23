@@ -251,6 +251,27 @@ export function buildSceneGraph(
       },
     };
 
+    if (ann.kind === "level_diff") {
+      annotationNodes.push(
+        {
+          id: `ann-guide-from-${ann.id}`,
+          role: "annotation",
+          type: "line",
+          geometry: { x1, y1: fromCol.y, x2: x1, y2: arrowY },
+          style: { stroke: "#9CA3AF", strokeWidth: 1, strokeDasharray: "2,2" },
+          metadata: { annotationId: ann.id, role: "guideline" },
+        },
+        {
+          id: `ann-guide-to-${ann.id}`,
+          role: "annotation",
+          type: "line",
+          geometry: { x1: x2, y1: toCol.y, x2, y2: arrowY },
+          style: { stroke: "#9CA3AF", strokeWidth: 1, strokeDasharray: "2,2" },
+          metadata: { annotationId: ann.id, role: "guideline" },
+        }
+      );
+    }
+
     annotationNodes.push(arrowNode, textNode);
   }
 
