@@ -11,6 +11,7 @@ export default defineConfig({
       "@open-thinkcell/core": path.resolve(__dirname, "packages/core/src/index.ts"),
       "@open-thinkcell/renderer-svg": path.resolve(__dirname, "packages/renderers/svg/src/index.ts"),
       "@open-thinkcell/renderer-pptx": path.resolve(__dirname, "packages/renderers/pptx/src/index.ts"),
+      "@open-thinkcell/mcp-server": path.resolve(__dirname, "packages/mcp-server/src/index.ts"),
     },
   },
   test: {

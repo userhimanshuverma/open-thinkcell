@@ -3,6 +3,33 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Model Context Protocol (MCP) server placeholder for open-thinkcell",
-  "main": "./src/index.ts"
+  "description": "Model Context Protocol (MCP) server for open-thinkcell",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "open-thinkcell-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node ./dist/cli.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.1",
+    "@open-thinkcell/contracts": "workspace:*",
+    "@open-thinkcell/core": "workspace:*",
+    "@open-thinkcell/renderer-pptx": "workspace:*",
+    "exceljs": "^4.4.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
 }
