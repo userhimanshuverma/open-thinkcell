@@ -1,39 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="720pt" height="405pt" viewBox="0 0 720 405" data-chart-id="audited-net-income-bridge">
   <g id="scene-root" data-role="container" data-chart-id="audited-net-income-bridge">
+    <g id="group-header" data-role="container" data-group="header">
+      <text id="chart-title" data-role="label" x="40" y="20" fill="#0F172A" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="15px" font-weight="bold" dominant-baseline="hanging">Audited Net Income Bridge (Checkpoint Mode)</text>
+      <text id="chart-subtitle" data-role="label" x="40" y="38" fill="#64748B" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11px" dominant-baseline="hanging">in EUR thousands</text>
+      <line id="header-divider" data-role="axis" x1="40" y1="52" x2="680" y2="52" fill="none" stroke="#E2E8F0" stroke-width="1" />
+    </g>
     <g id="group-axes" data-role="container" data-group="axes">
-      <line id="axis-zero" data-role="axis" x1="40" y1="355" x2="680" y2="355" fill="none" stroke="#D1D5DB" stroke-width="1" />
-      <line id="axis-category" data-role="axis" x1="40" y1="355" x2="680" y2="355" fill="none" stroke="#9CA3AF" stroke-width="1" />
+      <line id="axis-grid-1" data-role="axis" x1="40" y1="133.75" x2="680" y2="133.75" fill="none" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3" />
+      <line id="axis-grid-2" data-role="axis" x1="40" y1="207.5" x2="680" y2="207.5" fill="none" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3" />
+      <line id="axis-grid-3" data-role="axis" x1="40" y1="281.25" x2="680" y2="281.25" fill="none" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3" />
+      <line id="axis-zero" data-role="axis" x1="40" y1="355" x2="680" y2="355" fill="none" stroke="#64748B" stroke-width="1.2" />
+      <line id="axis-category" data-role="axis" x1="40" y1="355" x2="680" y2="355" fill="none" stroke="#E2E8F0" stroke-width="1" />
     </g>
     <g id="group-connectors" data-role="container" data-group="connectors">
-      <line id="conn-revenue-gross-returns" data-role="connector" x1="136" y1="91.61" x2="157.33" y2="91.61" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,3" />
-      <line id="conn-returns-net-revenue" data-role="connector" x1="242.67" y1="115.31" x2="264" y2="115.31" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,3" />
-      <line id="conn-net-revenue-operating-costs" data-role="connector" x1="349.33" y1="115.31" x2="370.67" y2="115.31" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,3" />
-      <line id="conn-operating-costs-tax-impact" data-role="connector" x1="456" y1="225.94" x2="477.33" y2="225.94" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,3" />
-      <line id="conn-tax-impact-net-income-final" data-role="connector" x1="562.67" y1="260.18" x2="584" y2="260.18" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,3" />
+      <line id="conn-revenue-gross-returns" data-role="connector" x1="136" y1="91.61" x2="157.33" y2="91.61" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="2,2" />
+      <line id="conn-returns-net-revenue" data-role="connector" x1="242.67" y1="115.31" x2="264" y2="115.31" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="2,2" />
+      <line id="conn-net-revenue-operating-costs" data-role="connector" x1="349.33" y1="115.31" x2="370.67" y2="115.31" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="2,2" />
+      <line id="conn-operating-costs-tax-impact" data-role="connector" x1="456" y1="225.94" x2="477.33" y2="225.94" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="2,2" />
+      <line id="conn-tax-impact-net-income-final" data-role="connector" x1="562.67" y1="260.18" x2="584" y2="260.18" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="2,2" />
     </g>
     <g id="group-columns" data-role="container" data-group="columns">
-      <rect id="col-revenue-gross" data-role="column" data-step-id="revenue-gross" x="50.67" y="91.61" width="85.33" height="263.39" rx="1" ry="1" fill="#2563EB" stroke="#2563EB" stroke-width="1" />
-      <rect id="col-returns" data-role="column" data-step-id="returns" x="157.33" y="91.61" width="85.33" height="23.71" rx="1" ry="1" fill="#DC2626" stroke="#DC2626" stroke-width="1" />
-      <rect id="col-net-revenue" data-role="column" data-step-id="net-revenue" x="264" y="115.31" width="85.33" height="239.69" rx="1" ry="1" fill="#4B5563" stroke="#4B5563" stroke-width="1" />
-      <rect id="col-operating-costs" data-role="column" data-step-id="operating-costs" x="370.67" y="115.31" width="85.33" height="110.63" rx="1" ry="1" fill="#DC2626" stroke="#DC2626" stroke-width="1" />
-      <rect id="col-tax-impact" data-role="column" data-step-id="tax-impact" x="477.33" y="225.94" width="85.33" height="34.24" rx="1" ry="1" fill="#DC2626" stroke="#DC2626" stroke-width="1" />
-      <rect id="col-net-income-final" data-role="column" data-step-id="net-income-final" x="584" y="260.18" width="85.33" height="94.82" rx="1" ry="1" fill="#1E40AF" stroke="#1E40AF" stroke-width="1" />
+      <rect id="col-revenue-gross" data-role="column" data-step-id="revenue-gross" x="50.67" y="91.61" width="85.33" height="263.39" rx="1" ry="1" fill="#0F2C59" stroke="#0F2C59" stroke-width="1" />
+      <rect id="col-returns" data-role="column" data-step-id="returns" x="157.33" y="91.61" width="85.33" height="23.71" rx="1" ry="1" fill="#BE123C" stroke="#BE123C" stroke-width="1" />
+      <rect id="col-net-revenue" data-role="column" data-step-id="net-revenue" x="264" y="115.31" width="85.33" height="239.69" rx="1" ry="1" fill="#475569" stroke="#475569" stroke-width="1" />
+      <rect id="col-operating-costs" data-role="column" data-step-id="operating-costs" x="370.67" y="115.31" width="85.33" height="110.63" rx="1" ry="1" fill="#BE123C" stroke="#BE123C" stroke-width="1" />
+      <rect id="col-tax-impact" data-role="column" data-step-id="tax-impact" x="477.33" y="225.94" width="85.33" height="34.24" rx="1" ry="1" fill="#BE123C" stroke="#BE123C" stroke-width="1" />
+      <rect id="col-net-income-final" data-role="column" data-step-id="net-income-final" x="584" y="260.18" width="85.33" height="94.82" rx="1" ry="1" fill="#0F2C59" stroke="#0F2C59" stroke-width="1" />
     </g>
     <g id="group-annotations" data-role="container" data-group="annotations" />
     <g id="group-labels" data-role="container" data-group="labels">
-      <text id="label-value-revenue-gross" data-role="label" data-step-id="revenue-gross" x="93.33" y="87.61" fill="#1F2937" font-family="Arial, sans-serif" font-size="11px" font-weight="bold" text-anchor="middle" dominant-baseline="alphabetic">€500k</text>
-      <text id="label-cat-revenue-gross" data-role="label" data-step-id="revenue-gross" x="93.33" y="369" fill="#4B5563" font-family="Arial, sans-serif" font-size="11px" text-anchor="middle" dominant-baseline="hanging">Gross Revenue</text>
-      <text id="label-value-returns" data-role="label" data-step-id="returns" x="200" y="119.31" fill="#1F2937" font-family="Arial, sans-serif" font-size="11px" font-weight="bold" text-anchor="middle" dominant-baseline="hanging">-€45k</text>
-      <text id="label-cat-returns" data-role="label" data-step-id="returns" x="200" y="369" fill="#4B5563" font-family="Arial, sans-serif" font-size="11px" text-anchor="middle" dominant-baseline="hanging">Returns &amp; Allowances</text>
-      <text id="label-value-net-revenue" data-role="label" data-step-id="net-revenue" x="306.67" y="111.31" fill="#1F2937" font-family="Arial, sans-serif" font-size="11px" font-weight="bold" text-anchor="middle" dominant-baseline="alphabetic">€455k</text>
-      <text id="label-cat-net-revenue" data-role="label" data-step-id="net-revenue" x="306.67" y="369" fill="#4B5563" font-family="Arial, sans-serif" font-size="11px" text-anchor="middle" dominant-baseline="hanging">Net Revenue Checkpoint</text>
-      <text id="label-value-operating-costs" data-role="label" data-step-id="operating-costs" x="413.33" y="229.94" fill="#1F2937" font-family="Arial, sans-serif" font-size="11px" font-weight="bold" text-anchor="middle" dominant-baseline="hanging">-€210k</text>
-      <text id="label-cat-operating-costs" data-role="label" data-step-id="operating-costs" x="413.33" y="369" fill="#4B5563" font-family="Arial, sans-serif" font-size="11px" text-anchor="middle" dominant-baseline="hanging">Operating Expenses</text>
-      <text id="label-value-tax-impact" data-role="label" data-step-id="tax-impact" x="520" y="264.18" fill="#1F2937" font-family="Arial, sans-serif" font-size="11px" font-weight="bold" text-anchor="middle" dominant-baseline="hanging">-€65k</text>
-      <text id="label-cat-tax-impact" data-role="label" data-step-id="tax-impact" x="520" y="369" fill="#4B5563" font-family="Arial, sans-serif" font-size="11px" text-anchor="middle" dominant-baseline="hanging">Taxes</text>
-      <text id="label-value-net-income-final" data-role="label" data-step-id="net-income-final" x="626.67" y="256.18" fill="#1F2937" font-family="Arial, sans-serif" font-size="11px" font-weight="bold" text-anchor="middle" dominant-baseline="alphabetic">€180k</text>
-      <text id="label-cat-net-income-final" data-role="label" data-step-id="net-income-final" x="626.67" y="369" fill="#4B5563" font-family="Arial, sans-serif" font-size="11px" text-anchor="middle" dominant-baseline="hanging">Reported Net Income</text>
+      <text id="label-value-revenue-gross" data-role="label" data-step-id="revenue-gross" x="93.33" y="87.61" fill="#0F172A" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" dominant-baseline="alphabetic">€500k</text>
+      <text id="label-cat-revenue-gross" data-role="label" data-step-id="revenue-gross" x="93.33" y="369" fill="#64748B" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10px" text-anchor="middle" dominant-baseline="hanging">Gross Revenue</text>
+      <text id="label-value-returns" data-role="label" data-step-id="returns" x="200" y="119.31" fill="#0F172A" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" dominant-baseline="hanging">-€45k</text>
+      <text id="label-cat-returns" data-role="label" data-step-id="returns" x="200" y="369" fill="#64748B" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10px" text-anchor="middle" dominant-baseline="hanging">Returns &amp; Allowances</text>
+      <text id="label-value-net-revenue" data-role="label" data-step-id="net-revenue" x="306.67" y="111.31" fill="#0F172A" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" dominant-baseline="alphabetic">€455k</text>
+      <text id="label-cat-net-revenue" data-role="label" data-step-id="net-revenue" x="306.67" y="369" fill="#64748B" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10px" text-anchor="middle" dominant-baseline="hanging">Net Revenue Checkpoint</text>
+      <text id="label-value-operating-costs" data-role="label" data-step-id="operating-costs" x="413.33" y="229.94" fill="#0F172A" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" dominant-baseline="hanging">-€210k</text>
+      <text id="label-cat-operating-costs" data-role="label" data-step-id="operating-costs" x="413.33" y="369" fill="#64748B" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10px" text-anchor="middle" dominant-baseline="hanging">Operating Expenses</text>
+      <text id="label-value-tax-impact" data-role="label" data-step-id="tax-impact" x="520" y="264.18" fill="#0F172A" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" dominant-baseline="hanging">-€65k</text>
+      <text id="label-cat-tax-impact" data-role="label" data-step-id="tax-impact" x="520" y="369" fill="#64748B" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10px" text-anchor="middle" dominant-baseline="hanging">Taxes</text>
+      <text id="label-value-net-income-final" data-role="label" data-step-id="net-income-final" x="626.67" y="256.18" fill="#0F172A" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" dominant-baseline="alphabetic">€180k</text>
+      <text id="label-cat-net-income-final" data-role="label" data-step-id="net-income-final" x="626.67" y="369" fill="#64748B" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10px" text-anchor="middle" dominant-baseline="hanging">Reported Net Income</text>
     </g>
   </g>
 </svg>

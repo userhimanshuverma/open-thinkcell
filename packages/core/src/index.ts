@@ -8,4 +8,5 @@ export * from "./math/mekko.js";
 export * from "./layout/mekko.js";
 export * from "./math/gantt.js";
 export * from "./layout/gantt.js";
+export * from "./theme/index.js";
 

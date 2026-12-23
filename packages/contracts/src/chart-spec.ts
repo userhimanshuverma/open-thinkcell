@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ChartThemeSchema } from "./theme.js";
 
 export const WaterfallStepKindSchema = z.enum([
   "start",
@@ -92,6 +93,7 @@ export const WaterfallOptionsSchema = z.object({
   gap: z.number().nonnegative().optional(),
   valueLabelPosition: z.enum(["outside", "inside", "auto"]).default("auto"),
   categoryLabelRotation: z.number().default(0),
+  theme: ChartThemeSchema.optional(),
   metadata: z.record(z.unknown()).optional(),
 });
 export type WaterfallOptions = z.infer<typeof WaterfallOptionsSchema>;
@@ -104,11 +106,16 @@ export const RawWaterfallSpecSchema = z.object({
   steps: z.array(WaterfallStepSchema).min(1),
   annotations: z.array(AnnotationSpecSchema).default([]),
   options: WaterfallOptionsSchema.default({}),
+  theme: ChartThemeSchema.optional(),
   metadata: z.record(z.unknown()).optional(),
 });
 
 export const WaterfallSpecSchema = RawWaterfallSpecSchema.superRefine(
   (spec, ctx) => {
+    if (spec.theme && !spec.options.theme) {
+      spec.options.theme = spec.theme;
+    }
+
     const stepIds = new Set<string>();
     const stepIndexMap = new Map<string, number>();
 

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ChartThemeSchema } from "./theme.js";
 
 export const MekkoSegmentSchema = z.object({
   id: z.string().min(1),
@@ -23,6 +24,7 @@ export const MekkoOptionsSchema = z.object({
   mode: z.enum(["100percent", "absolute"]).default("100percent"),
   columnGap: z.number().nonnegative().default(4),
   showLabels: z.boolean().default(true),
+  theme: ChartThemeSchema.optional(),
   metadata: z.record(z.unknown()).optional(),
 });
 export type MekkoOptions = z.infer<typeof MekkoOptionsSchema>;
@@ -34,6 +36,7 @@ export const MekkoSpecSchema = z.object({
   subtitle: z.string().optional(),
   columns: z.array(MekkoColumnSchema).min(1),
   options: MekkoOptionsSchema.default({}),
+  theme: ChartThemeSchema.optional(),
   metadata: z.record(z.unknown()).optional(),
 });
 export type MekkoSpec = z.infer<typeof MekkoSpecSchema>;

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ChartThemeSchema } from "./theme.js";
 
 export const GanttTaskSchema = z.object({
   id: z.string().min(1),
@@ -37,6 +38,7 @@ export const GanttOptionsSchema = z.object({
   startRange: z.number().optional(),
   endRange: z.number().optional(),
   rowHeight: z.number().positive().default(28),
+  theme: ChartThemeSchema.optional(),
   metadata: z.record(z.unknown()).optional(),
 });
 export type GanttOptions = z.infer<typeof GanttOptionsSchema>;
@@ -50,6 +52,7 @@ export const GanttSpecSchema = z.object({
   milestones: z.array(GanttMilestoneSchema).default([]),
   dependencies: z.array(GanttDependencySchema).default([]),
   options: GanttOptionsSchema.default({}),
+  theme: ChartThemeSchema.optional(),
   metadata: z.record(z.unknown()).optional(),
 });
 export type GanttSpec = z.infer<typeof GanttSpecSchema>;

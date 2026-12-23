@@ -29,17 +29,23 @@ export function createOpenThinkCellMcpServer(options?: { catalog?: LinkCatalog }
 
   server.tool(
     "create_waterfall_slide",
-    "Read an Excel range, build a waterfall chart, validate SceneGraph, render PowerPoint slide (.pptx), and register link",
+    "Read an Excel range, build a waterfall chart with consulting styling, validate SceneGraph, render PowerPoint slide (.pptx), and register link",
     {
       xlsxPath: z.string().describe("Path to source Excel (.xlsx) file"),
       sheet: z.string().describe("Sheet name"),
       range: z.string().describe("Cell range in A1 notation (e.g. 'A1:C8')"),
       pptxPath: z.string().describe("Output .pptx presentation path"),
       slideIndex: z.number().optional().describe("0-based slide index"),
+      theme: z.enum(["consulting-navy", "slate-minimal", "warm-editorial"]).optional().describe("Named theme preset"),
+      paletteOverrides: z.record(z.unknown()).optional().describe("Custom hex color overrides (primary, positive, negative, etc.)"),
+      showLegend: z.boolean().optional().describe("Toggle chart legend"),
+      showGridlines: z.boolean().optional().describe("Toggle background gridlines"),
+      barRadius: z.number().optional().describe("Corner radius in points"),
+      headerBand: z.boolean().optional().describe("Toggle consulting header divider"),
       specOverrides: z.record(z.unknown()).optional().describe("Optional WaterfallSpec overrides"),
     },
     async (args) => {
-      const result = await handlers.createWaterfallSlide(args);
+      const result = await handlers.createWaterfallSlide(args as unknown as import("./tools.js").CreateWaterfallSlideInput);
       return {
         content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
         isError: result.isError,

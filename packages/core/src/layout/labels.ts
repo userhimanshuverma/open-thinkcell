@@ -1,6 +1,7 @@
 import type { StyleTokens } from "@open-thinkcell/contracts";
 import type { ColumnLayout, WaterfallLayoutResult } from "./waterfall.js";
 import type { ResolvedAnnotation } from "../math/annotations.js";
+import { getContrastingTextColor, type ResolvedTheme } from "../theme/index.js";
 
 export interface BoundingBox {
   x: number;
@@ -72,10 +73,15 @@ export function formatStepValue(
 export function placeLabels(
   layout: WaterfallLayoutResult,
   annotations: ResolvedAnnotation[] = [],
-  options?: { fontSize?: number; categoryFontSize?: number }
+  options?: {
+    fontSize?: number;
+    categoryFontSize?: number;
+    theme?: ResolvedTheme;
+    columnFills?: Map<string, string>;
+  }
 ): LabelPlacement[] {
-  const valueFontSize = options?.fontSize ?? 11;
-  const catFontSize = options?.categoryFontSize ?? 11;
+  const valueFontSize = options?.fontSize ?? options?.theme?.typography.labelSize ?? 10.5;
+  const catFontSize = options?.categoryFontSize ?? options?.theme?.typography.axisSize ?? 10;
   const labels: LabelPlacement[] = [];
 
   const { columns, plotArea, canvas } = layout;
@@ -101,6 +107,12 @@ export function placeLabels(
     const boxX = x - size.width / 2;
     const boxY = baseline === "bottom" ? y - size.height : baseline === "middle" ? y - size.height / 2 : y;
 
+    const colFill = options?.columnFills?.get(col.step.id) ?? "#2563EB";
+    const valueColor =
+      baseline === "middle"
+        ? getContrastingTextColor(colFill, "#FFFFFF", options?.theme?.palette.text ?? "#0F172A")
+        : options?.theme?.palette.text ?? "#0F172A";
+
     labels.push({
       id: `label-value-${col.step.id}`,
       role: "value_label",
@@ -115,7 +127,7 @@ export function placeLabels(
       style: {
         fontSize: valueFontSize,
         fontWeight: "bold",
-        fill: baseline === "middle" ? "#FFFFFF" : "#1F2937",
+        fill: valueColor,
       },
     });
 
@@ -136,7 +148,7 @@ export function placeLabels(
       targetStepId: col.step.id,
       style: {
         fontSize: catFontSize,
-        fill: "#4B5563",
+        fill: options?.theme?.palette.textMuted ?? "#64748B",
       },
     });
 

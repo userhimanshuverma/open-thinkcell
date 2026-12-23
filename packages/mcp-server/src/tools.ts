@@ -5,6 +5,8 @@ import {
   type ChartLink,
   type WaterfallSpec,
   ChartLinkSchema,
+  ThemePresetNameSchema,
+  PaletteOverridesSchema,
 } from "@open-thinkcell/contracts";
 import { buildSceneGraph, validateSceneGraph } from "@open-thinkcell/core";
 import {
@@ -29,9 +31,37 @@ export const CreateWaterfallSlideInputSchema = z.object({
   range: z.string().min(1).describe("A1 range of the waterfall table (e.g. 'A1:C8')"),
   pptxPath: z.string().min(1).describe("Path where the presentation (.pptx) will be written"),
   slideIndex: z.number().int().nonnegative().optional().describe("0-based slide index"),
+  theme: ThemePresetNameSchema.optional().describe("Named consulting theme preset: 'consulting-navy' | 'slate-minimal' | 'warm-editorial'"),
+  paletteOverrides: PaletteOverridesSchema.optional().describe("Custom hex color overrides for primary, accent, positive, negative, etc."),
+  showLegend: z.boolean().optional().describe("Toggle display of chart legend"),
+  showGridlines: z.boolean().optional().describe("Toggle display of background gridlines"),
+  barRadius: z.number().optional().describe("Corner radius of bars in points"),
+  headerBand: z.boolean().optional().describe("Toggle consulting header band divider"),
   specOverrides: z.record(z.unknown()).optional().describe("Optional overrides for WaterfallSpec"),
 });
 export type CreateWaterfallSlideInput = z.infer<typeof CreateWaterfallSlideInputSchema>;
+
+export const CreateMekkoSlideInputSchema = z.object({
+  xlsxPath: z.string().min(1).describe("Path to source Excel (.xlsx) file"),
+  sheet: z.string().min(1).describe("Worksheet name"),
+  range: z.string().min(1).describe("A1 range of the market share matrix"),
+  pptxPath: z.string().min(1).describe("Output .pptx presentation path"),
+  slideIndex: z.number().int().nonnegative().optional().describe("0-based slide index"),
+  theme: ThemePresetNameSchema.optional().describe("Named consulting theme preset"),
+  paletteOverrides: PaletteOverridesSchema.optional().describe("Custom hex color overrides"),
+});
+export type CreateMekkoSlideInput = z.infer<typeof CreateMekkoSlideInputSchema>;
+
+export const CreateGanttSlideInputSchema = z.object({
+  xlsxPath: z.string().min(1).describe("Path to source Excel (.xlsx) file"),
+  sheet: z.string().min(1).describe("Worksheet name"),
+  range: z.string().min(1).describe("A1 range of the task timeline table"),
+  pptxPath: z.string().min(1).describe("Output .pptx presentation path"),
+  slideIndex: z.number().int().nonnegative().optional().describe("0-based slide index"),
+  theme: ThemePresetNameSchema.optional().describe("Named consulting theme preset"),
+  paletteOverrides: PaletteOverridesSchema.optional().describe("Custom hex color overrides"),
+});
+export type CreateGanttSlideInput = z.infer<typeof CreateGanttSlideInputSchema>;
 
 export const RefreshPresentationInputSchema = z.object({
   pptxPath: z.string().min(1).describe("Path to the .pptx presentation to inspect and refresh"),
@@ -81,10 +111,28 @@ export class McpToolHandlers {
 
     try {
       const rangeData = await readExcelRange(input.xlsxPath, input.sheet, input.range);
+
+      const themeConfig = {
+        preset: input.theme ?? "consulting-navy",
+        paletteOverrides: input.paletteOverrides,
+        showLegend: input.showLegend,
+        showGridlines: input.showGridlines,
+        barRadius: input.barRadius,
+        headerBand: input.headerBand,
+      };
+
+      const mergedOverrides = {
+        ...input.specOverrides,
+        options: {
+          ...(input.specOverrides?.options as Record<string, unknown> | undefined),
+          theme: themeConfig,
+        },
+      };
+
       const spec = buildWaterfallSpecFromRange(
         rangeData,
         typeof input.specOverrides?.id === "string" ? input.specOverrides.id : undefined,
-        input.specOverrides as Partial<WaterfallSpec> | undefined
+        mergedOverrides as Partial<WaterfallSpec>
       );
 
       const scene = buildSceneGraph(spec);

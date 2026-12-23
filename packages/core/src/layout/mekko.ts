@@ -3,11 +3,14 @@ import type {
   SceneGraph,
   GroupNode,
   RectNode,
+  LineNode,
   TextNode,
   SceneNode,
   MekkoSpec,
+  ChartTheme,
 } from "@open-thinkcell/contracts";
 import { calculateMekko } from "../math/mekko.js";
+import { resolveTheme, getContrastingTextColor } from "../theme/index.js";
 
 const DEFAULT_CANVAS: CanvasDimensions = {
   width: 720,
@@ -15,26 +18,18 @@ const DEFAULT_CANVAS: CanvasDimensions = {
   unit: "points",
 };
 
-const DEFAULT_SEGMENT_COLORS = [
-  "#2563EB",
-  "#16A34A",
-  "#F59E0B",
-  "#DC2626",
-  "#8B5CF6",
-  "#06B6D4",
-  "#EC4899",
-  "#6B7280",
-];
-
 export function buildMekkoSceneGraph(
   spec: MekkoSpec,
   options?: { canvas?: CanvasDimensions }
 ): SceneGraph {
   const canvas = options?.canvas ?? DEFAULT_CANVAS;
+  const resolvedTheme = resolveTheme(
+    spec.options?.theme ?? (spec as { theme?: ChartTheme }).theme
+  );
   const calc = calculateMekko(spec);
 
-  const topMargin = 50;
-  const bottomMargin = 50;
+  const topMargin = 55;
+  const bottomMargin = 45;
   const leftMargin = 40;
   const rightMargin = 40;
 
@@ -52,8 +47,53 @@ export function buildMekkoSceneGraph(
   const availableWidth = Math.max(10, plotArea.width - totalGaps);
 
   const rectNodes: RectNode[] = [];
+  const lineNodes: LineNode[] = [];
   const labelNodes: TextNode[] = [];
 
+  // Subtle gridlines at 25%, 50%, 75% height
+  if (resolvedTheme.tokens.showGridlines) {
+    const fractions = [0.25, 0.5, 0.75];
+    fractions.forEach((frac, idx) => {
+      const y = plotArea.top + frac * plotArea.height;
+      lineNodes.push({
+        id: `mekko-grid-${idx + 1}`,
+        role: "axis",
+        type: "line",
+        geometry: {
+          x1: plotArea.left,
+          y1: y,
+          x2: plotArea.right,
+          y2: y,
+        },
+        style: {
+          stroke: resolvedTheme.palette.gridline,
+          strokeWidth: 0.8,
+          strokeDasharray: "3,3",
+        },
+        metadata: { role: "gridline" },
+      });
+    });
+  }
+
+  // Base axis line
+  lineNodes.push({
+    id: "mekko-axis-base",
+    role: "axis",
+    type: "line",
+    geometry: {
+      x1: plotArea.left,
+      y1: plotArea.bottom,
+      x2: plotArea.right,
+      y2: plotArea.bottom,
+    },
+    style: {
+      stroke: resolvedTheme.palette.textMuted,
+      strokeWidth: 1.2,
+    },
+    metadata: { role: "baseline" },
+  });
+
+  const seriesColors = resolvedTheme.palette.series;
   let currentX = plotArea.left;
 
   for (const col of calc.columns) {
@@ -64,9 +104,12 @@ export function buildMekkoSceneGraph(
       const segH = seg.fractionOfColumn * plotArea.height;
       const segY = plotArea.bottom - seg.endRatio * plotArea.height;
 
-      const fill =
-        seg.colorToken ??
-        DEFAULT_SEGMENT_COLORS[sIdx % DEFAULT_SEGMENT_COLORS.length];
+      const fill = seg.colorToken ?? seriesColors[sIdx % seriesColors.length];
+      const contrastText = getContrastingTextColor(
+        fill,
+        "#FFFFFF",
+        resolvedTheme.palette.text
+      );
 
       rectNodes.push({
         id: `mekko-seg-${col.id}-${seg.id}`,
@@ -77,12 +120,12 @@ export function buildMekkoSceneGraph(
           y: segY,
           width: colWidth,
           height: Math.max(1, segH),
-          rx: 1,
-          ry: 1,
+          rx: resolvedTheme.tokens.barRadius,
+          ry: resolvedTheme.tokens.barRadius,
         },
         style: {
           fill,
-          stroke: "#FFFFFF",
+          stroke: resolvedTheme.palette.canvas,
           strokeWidth: 1,
         },
         metadata: {
@@ -93,8 +136,8 @@ export function buildMekkoSceneGraph(
         },
       });
 
-      // Add segment label if height and width allow
-      if (segH >= 16 && colWidth >= 24) {
+      // Segment value label inside bar
+      if (segH >= 15 && colWidth >= 22) {
         const pctText = `${(seg.fractionOfColumn * 100).toFixed(0)}%`;
         labelNodes.push({
           id: `mekko-lbl-${col.id}-${seg.id}`,
@@ -107,9 +150,10 @@ export function buildMekkoSceneGraph(
           },
           rotation: 0,
           style: {
-            fontSize: 10,
+            fontSize: resolvedTheme.typography.axisSize,
             fontWeight: "bold",
-            fill: "#FFFFFF",
+            fill: contrastText,
+            fontFamily: resolvedTheme.typography.fontFamily,
             textAlign: "center",
             textBaseline: "middle",
           },
@@ -133,8 +177,9 @@ export function buildMekkoSceneGraph(
       },
       rotation: 0,
       style: {
-        fontSize: 11,
-        fill: "#374151",
+        fontSize: resolvedTheme.typography.labelSize,
+        fill: resolvedTheme.palette.text,
+        fontFamily: resolvedTheme.typography.fontFamily,
         textAlign: "center",
         textBaseline: "top",
       },
@@ -146,30 +191,137 @@ export function buildMekkoSceneGraph(
     currentX += colWidth + gap;
   }
 
+  const headerNodes: SceneNode[] = [];
+  if (spec.title) {
+    headerNodes.push({
+      id: "chart-title",
+      role: "label",
+      type: "text",
+      text: spec.title,
+      geometry: {
+        x: plotArea.left,
+        y: 20,
+      },
+      rotation: 0,
+      style: {
+        fontSize: resolvedTheme.typography.titleSize,
+        fontWeight: "bold",
+        fill: resolvedTheme.palette.text,
+        fontFamily: resolvedTheme.typography.fontFamily,
+        textBaseline: "top",
+      },
+      metadata: { role: "title" },
+    });
+
+    if (spec.subtitle) {
+      headerNodes.push({
+        id: "chart-subtitle",
+        role: "label",
+        type: "text",
+        text: spec.subtitle,
+        geometry: {
+          x: plotArea.left,
+          y: 38,
+        },
+        rotation: 0,
+        style: {
+          fontSize: resolvedTheme.typography.subtitleSize,
+          fill: resolvedTheme.palette.textMuted,
+          fontFamily: resolvedTheme.typography.fontFamily,
+          textBaseline: "top",
+        },
+        metadata: { role: "subtitle" },
+      });
+    }
+
+    if (resolvedTheme.tokens.headerBand) {
+      headerNodes.push({
+        id: "header-divider",
+        role: "axis",
+        type: "line",
+        geometry: {
+          x1: plotArea.left,
+          y1: 52,
+          x2: plotArea.right,
+          y2: 52,
+        },
+        style: {
+          stroke: resolvedTheme.palette.gridline,
+          strokeWidth: 1,
+        },
+        metadata: { role: "header_divider" },
+      });
+    }
+  }
+
+  const rootChildren: SceneNode[] = [];
+
+  // Canvas background
+  if (resolvedTheme.palette.canvas && resolvedTheme.palette.canvas.toUpperCase() !== "#FFFFFF") {
+    rootChildren.push({
+      id: "group-background",
+      role: "container",
+      type: "group",
+      geometry: { x: 0, y: 0, width: canvas.width, height: canvas.height },
+      metadata: { group: "background" },
+      children: [
+        {
+          id: "canvas-bg",
+          role: "background",
+          type: "rect",
+          geometry: { x: 0, y: 0, width: canvas.width, height: canvas.height },
+          style: { fill: resolvedTheme.palette.canvas },
+          metadata: { role: "canvas_background" },
+        },
+      ],
+    });
+  }
+
+  if (headerNodes.length > 0) {
+    rootChildren.push({
+      id: "group-header",
+      role: "container",
+      type: "group",
+      children: headerNodes,
+      geometry: { x: plotArea.left, y: 16, width: plotArea.width, height: 40 },
+      metadata: { group: "header" },
+    });
+  }
+
+  rootChildren.push(
+    {
+      id: "group-axes",
+      role: "container",
+      type: "group",
+      geometry: { x: plotArea.left, y: plotArea.top, width: plotArea.width, height: plotArea.height },
+      metadata: { group: "axes" },
+      children: lineNodes,
+    },
+    {
+      id: "group-columns",
+      role: "container",
+      type: "group",
+      geometry: { x: plotArea.left, y: plotArea.top, width: plotArea.width, height: plotArea.height },
+      metadata: { group: "columns" },
+      children: rectNodes,
+    },
+    {
+      id: "group-labels",
+      role: "container",
+      type: "group",
+      geometry: { x: plotArea.left, y: plotArea.top, width: plotArea.width, height: plotArea.height },
+      metadata: { group: "labels" },
+      children: labelNodes,
+    }
+  );
+
   const rootGroup: GroupNode = {
     id: "scene-root",
     role: "container",
     type: "group",
     geometry: { x: 0, y: 0, width: canvas.width, height: canvas.height },
     metadata: { chartId: spec.id, chartType: "mekko" },
-    children: [
-      {
-        id: "group-columns",
-        role: "container",
-        type: "group",
-        geometry: { x: plotArea.left, y: plotArea.top, width: plotArea.width, height: plotArea.height },
-        metadata: { group: "columns" },
-        children: rectNodes,
-      },
-      {
-        id: "group-labels",
-        role: "container",
-        type: "group",
-        geometry: { x: plotArea.left, y: plotArea.top, width: plotArea.width, height: plotArea.height },
-        metadata: { group: "labels" },
-        children: labelNodes,
-      },
-    ],
+    children: rootChildren,
   };
 
   return {
@@ -180,6 +332,7 @@ export function buildMekkoSceneGraph(
       chartId: spec.id,
       chartType: "mekko",
       builtAt: new Date().toISOString(),
+      themePreset: resolvedTheme.preset,
     },
   };
 }
