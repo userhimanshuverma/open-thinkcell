@@ -209,7 +209,7 @@ describe("Link Service: Conflict Resolution Strategies", () => {
     expect(result.strategy).toBe("keep_presentation");
     expect(result.resolvedSpec.title).toBe("Executive Board Bridge (Branded)");
     expect(result.updatedLink.chart.version).toBe(2);
-    expect(result.updatedLink.sync.status).toBe("in_sync");
+    expect(result.updatedLink.sync.status).toBe("synced");
   });
 
   it("should apply 'accept_source' strategy and overwrite with fresh Excel numbers", () => {
@@ -221,9 +221,10 @@ describe("Link Service: Conflict Resolution Strategies", () => {
     });
 
     expect(result.strategy).toBe("accept_source");
-    expect(result.resolvedSpec.steps[0].value).toBe(110);
+    const resolvedWaterfall = result.resolvedSpec as WaterfallSpec;
+    expect(resolvedWaterfall.steps[0].value).toBe(110);
     expect(result.updatedLink.source.dataHash).toBe("hash-fresh-333");
-    expect(result.updatedLink.sync.status).toBe("in_sync");
+    expect(result.updatedLink.sync.status).toBe("synced");
   });
 
   it("should apply 'merge_preserving_theme' strategy: source values + downstream styling & annotations", () => {
@@ -236,22 +237,23 @@ describe("Link Service: Conflict Resolution Strategies", () => {
     });
 
     expect(result.strategy).toBe("merge_preserving_theme");
+    const merged = result.resolvedSpec as WaterfallSpec;
 
     // Values should be taken from fresh source
-    expect(result.resolvedSpec.steps[0].value).toBe(110);
-    expect(result.resolvedSpec.steps[1].value).toBe(30);
+    expect(merged.steps[0].value).toBe(110);
+    expect(merged.steps[1].value).toBe(30);
 
     // Color tokens should be preserved from downstream presentation
-    expect(result.resolvedSpec.steps[0].colorToken).toBe("#0284C7");
-    expect(result.resolvedSpec.steps[1].colorToken).toBe("#059669");
+    expect(merged.steps[0].colorToken).toBe("#0284C7");
+    expect(merged.steps[1].colorToken).toBe("#059669");
 
     // Downstream options and annotations preserved
-    expect(result.resolvedSpec.title).toBe("Executive Board Bridge (Branded)");
-    expect(result.resolvedSpec.options.showConnectors).toBe(false);
-    expect(result.resolvedSpec.annotations.length).toBe(1);
-    expect(result.resolvedSpec.annotations[0].id).toBe("ann-board");
+    expect(merged.title).toBe("Executive Board Bridge (Branded)");
+    expect(merged.options.showConnectors).toBe(false);
+    expect(merged.annotations.length).toBe(1);
+    expect(merged.annotations[0].id).toBe("ann-board");
 
     expect(result.updatedLink.source.dataHash).toBe("hash-fresh-333");
-    expect(result.updatedLink.sync.status).toBe("in_sync");
+    expect(result.updatedLink.sync.status).toBe("synced");
   });
 });

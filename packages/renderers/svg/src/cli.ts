@@ -1,8 +1,18 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { resolve, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { WaterfallSpecSchema } from "@open-thinkcell/contracts";
-import { buildSceneGraph, validateSceneGraph } from "@open-thinkcell/core";
+import {
+  WaterfallSpecSchema,
+  MekkoSpecSchema,
+  GanttSpecSchema,
+  type SceneGraph,
+} from "@open-thinkcell/contracts";
+import {
+  buildSceneGraph,
+  buildMekkoSceneGraph,
+  buildGanttSceneGraph,
+  validateSceneGraph,
+} from "@open-thinkcell/core";
 import { renderSceneGraphToSvg } from "./svg-renderer.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -24,12 +34,22 @@ export function renderFixtures(
 
   for (const file of files) {
     const inputPath = resolve(resolvedFixtures, file);
-    const raw = JSON.parse(readFileSync(inputPath, "utf-8"));
-    const spec = WaterfallSpecSchema.parse(raw);
+    const raw = JSON.parse(readFileSync(inputPath, "utf-8")) as { chartType?: string };
 
-    const scene = buildSceneGraph(spec);
+    let scene: SceneGraph;
+
+    if (raw.chartType === "mekko") {
+      const spec = MekkoSpecSchema.parse(raw);
+      scene = buildMekkoSceneGraph(spec);
+    } else if (raw.chartType === "gantt") {
+      const spec = GanttSpecSchema.parse(raw);
+      scene = buildGanttSceneGraph(spec);
+    } else {
+      const spec = WaterfallSpecSchema.parse(raw);
+      scene = buildSceneGraph(spec);
+    }
+
     const validation = validateSceneGraph(scene);
-
     if (!validation.isValid) {
       throw new Error(
         `Validation failed for fixture ${file}: ${validation.errors.join(", ")}`

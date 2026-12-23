@@ -1,0 +1,31 @@
+{
+  "id": "software-launch-gantt",
+  "chartType": "gantt",
+  "title": "Enterprise Cloud Platform Launch Roadmap",
+  "subtitle": "Q1 - Q4 Schedule with Critical Path Milestones",
+  "tasks": [
+    { "id": "task-req", "label": "Requirements & Feasibility", "start": 0, "end": 3, "progress": 1.0, "category": "Planning" },
+    { "id": "task-arch", "label": "Architecture & Security", "start": 2, "end": 6, "progress": 0.8, "category": "Design" },
+    { "id": "task-core", "label": "Core Service Build", "start": 4, "end": 10, "progress": 0.5, "category": "Build" },
+    { "id": "task-qa", "label": "System Integration & QA", "start": 9, "end": 13, "progress": 0.2, "category": "Testing" },
+    { "id": "task-deploy", "label": "Global Production Rollout", "start": 12, "end": 16, "progress": 0.0, "category": "Deploy" }
+  ],
+  "milestones": [
+    { "id": "ms-arch", "label": "Architecture Freeze", "position": 6, "colorToken": "#0D9488" },
+    { "id": "ms-beta", "label": "Public Beta", "position": 10, "colorToken": "#D97706" },
+    { "id": "ms-ga", "label": "General Availability", "position": 16, "colorToken": "#BE123C" }
+  ],
+  "dependencies": [
+    { "id": "dep-1", "fromTaskId": "task-req", "toTaskId": "task-arch", "type": "finish_to_start" },
+    { "id": "dep-2", "fromTaskId": "task-arch", "toTaskId": "task-core", "type": "finish_to_start" },
+    { "id": "dep-3", "fromTaskId": "task-core", "toTaskId": "task-qa", "type": "finish_to_start" },
+    { "id": "dep-4", "fromTaskId": "task-qa", "toTaskId": "task-deploy", "type": "finish_to_start" }
+  ],
+  "options": {
+    "timeUnit": "weeks",
+    "rowHeight": 28,
+    "theme": {
+      "preset": "consulting-navy"
+    }
+  }
+}

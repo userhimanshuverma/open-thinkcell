@@ -220,5 +220,85 @@ describe("MCP Server: Tool Handlers Integration", () => {
     if (!missingSync.isError && "data" in missingSync && missingSync.data) {
       expect(missingSync.data.status).toBe("missing_source");
     }
+
+    // 6. List links and verify normalized sync status
+    const listRes = handlers.listLinks({ pptxPath: tempPptx });
+    expect(listRes.isError).toBe(false);
+    if (!listRes.isError && "data" in listRes && listRes.data) {
+      expect(listRes.data[0].sync.status).toBe("missing_source");
+    }
+  });
+
+  it("create_mekko_slide should read matrix range, render PPTX, and store ChartLink", async () => {
+    // Write sample Mekko matrix to temporary Excel sheet
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.readFile(tempXlsx);
+    const wsMekko = wb.addWorksheet("MekkoData");
+    wsMekko.addRow(["Segment", "North America", "Europe", "APAC"]);
+    wsMekko.addRow(["Enterprise", 60, 30, 50]);
+    wsMekko.addRow(["MidMarket", 40, 35, 70]);
+    wsMekko.addRow(["SMB", 20, 15, 80]);
+    await wb.xlsx.writeFile(tempXlsx);
+
+    const pptxMekko = resolve(tempDir, "mekko-slide.pptx");
+    const res = await handlers.createMekkoSlide({
+      xlsxPath: tempXlsx,
+      sheet: "MekkoData",
+      range: "A1:D4",
+      pptxPath: pptxMekko,
+      theme: "consulting-navy",
+    });
+
+    expect(res.isError).toBe(false);
+    if (!res.isError && "data" in res && res.data) {
+      expect(res.data.success).toBe(true);
+      expect(res.data.chartType).toBe("mekko");
+      expect(res.data.columnsCount).toBe(3);
+      expect(existsSync(pptxMekko)).toBe(true);
+
+      const links = handlers.listLinks({ pptxPath: pptxMekko });
+      expect(links.isError).toBe(false);
+      if (!links.isError && "data" in links && links.data) {
+        expect(links.data[0].chart.chartType).toBe("mekko");
+        expect(links.data[0].sync.status).toBe("synced");
+      }
+    }
+  });
+
+  it("create_gantt_slide should read task table, render PPTX with anchored milestones, and store ChartLink", async () => {
+    // Write sample Gantt task table to temporary Excel sheet
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.readFile(tempXlsx);
+    const wsGantt = wb.addWorksheet("GanttData");
+    wsGantt.addRow(["Task", "Start", "End", "Progress", "Category"]);
+    wsGantt.addRow(["Planning", 0, 3, 1.0, "Design"]);
+    wsGantt.addRow(["Execution", 2, 8, 0.5, "Dev"]);
+    wsGantt.addRow(["[Milestone] Launch Freeze", 8, 8, null, "Release"]);
+    await wb.xlsx.writeFile(tempXlsx);
+
+    const pptxGantt = resolve(tempDir, "gantt-slide.pptx");
+    const res = await handlers.createGanttSlide({
+      xlsxPath: tempXlsx,
+      sheet: "GanttData",
+      range: "A1:E4",
+      pptxPath: pptxGantt,
+      theme: "consulting-navy",
+    });
+
+    expect(res.isError).toBe(false);
+    if (!res.isError && "data" in res && res.data) {
+      expect(res.data.success).toBe(true);
+      expect(res.data.chartType).toBe("gantt");
+      expect(res.data.tasksCount).toBe(2);
+      expect(res.data.milestonesCount).toBe(1);
+      expect(existsSync(pptxGantt)).toBe(true);
+
+      const links = handlers.listLinks({ pptxPath: pptxGantt });
+      expect(links.isError).toBe(false);
+      if (!links.isError && "data" in links && links.data) {
+        expect(links.data[0].chart.chartType).toBe("gantt");
+        expect(links.data[0].sync.status).toBe("synced");
+      }
+    }
   });
 });

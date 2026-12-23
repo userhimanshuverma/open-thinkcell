@@ -1,7 +1,11 @@
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { type ChartLink, ChartLinkSchema } from "@open-thinkcell/contracts";
+import {
+  type ChartLink,
+  type ChartLinkSyncStatus,
+  ChartLinkSchema,
+} from "@open-thinkcell/contracts";
 
 export interface LinkCatalogOptions {
   dbPath?: string;
@@ -141,7 +145,7 @@ export class LinkCatalog {
 
   public updateSyncStatus(
     id: string,
-    status: "in_sync" | "out_of_sync" | "detached" | "conflict",
+    status: ChartLinkSyncStatus,
     newHash?: string
   ): void {
     const link = this.getLinkById(id);

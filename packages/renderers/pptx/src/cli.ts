@@ -1,8 +1,18 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { resolve, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { WaterfallSpecSchema } from "@open-thinkcell/contracts";
-import { buildSceneGraph, validateSceneGraph } from "@open-thinkcell/core";
+import {
+  WaterfallSpecSchema,
+  MekkoSpecSchema,
+  GanttSpecSchema,
+  type SceneGraph,
+} from "@open-thinkcell/contracts";
+import {
+  buildSceneGraph,
+  buildMekkoSceneGraph,
+  buildGanttSceneGraph,
+  validateSceneGraph,
+} from "@open-thinkcell/core";
 import { renderSceneGraphToPptxBuffer } from "./pptx-renderer.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -24,12 +34,26 @@ export async function renderPptxFixtures(
 
   for (const file of files) {
     const inputPath = resolve(resolvedFixtures, file);
-    const raw = JSON.parse(readFileSync(inputPath, "utf-8"));
-    const spec = WaterfallSpecSchema.parse(raw);
+    const raw = JSON.parse(readFileSync(inputPath, "utf-8")) as { chartType?: string; id: string };
 
-    const scene = buildSceneGraph(spec);
+    let scene: SceneGraph;
+    let chartId = raw.id;
+
+    if (raw.chartType === "mekko") {
+      const spec = MekkoSpecSchema.parse(raw);
+      chartId = spec.id;
+      scene = buildMekkoSceneGraph(spec);
+    } else if (raw.chartType === "gantt") {
+      const spec = GanttSpecSchema.parse(raw);
+      chartId = spec.id;
+      scene = buildGanttSceneGraph(spec);
+    } else {
+      const spec = WaterfallSpecSchema.parse(raw);
+      chartId = spec.id;
+      scene = buildSceneGraph(spec);
+    }
+
     const validation = validateSceneGraph(scene);
-
     if (!validation.isValid) {
       throw new Error(
         `Validation failed for fixture ${file}: ${validation.errors.join(", ")}`
@@ -37,9 +61,9 @@ export async function renderPptxFixtures(
     }
 
     const pptxBuffer = await renderSceneGraphToPptxBuffer(scene, {
-      chartId: spec.id,
+      chartId,
       schemaVersion: "1.0",
-      dataHash: `hash-${spec.id}`,
+      dataHash: `hash-${chartId}`,
     });
 
     const outFile = `${basename(file, ".json")}.pptx`;

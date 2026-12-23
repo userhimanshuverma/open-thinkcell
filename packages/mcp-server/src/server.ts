@@ -54,6 +54,48 @@ export function createOpenThinkCellMcpServer(options?: { catalog?: LinkCatalog }
   );
 
   server.tool(
+    "create_mekko_slide",
+    "Read an Excel market share matrix, build a Marimekko chart with consulting styling, validate SceneGraph, render PowerPoint slide (.pptx), and register link",
+    {
+      xlsxPath: z.string().describe("Path to source Excel (.xlsx) file"),
+      sheet: z.string().describe("Worksheet name"),
+      range: z.string().describe("Cell range in A1 notation"),
+      pptxPath: z.string().describe("Output .pptx presentation path"),
+      slideIndex: z.number().optional().describe("0-based slide index"),
+      theme: z.enum(["consulting-navy", "slate-minimal", "warm-editorial"]).optional().describe("Named theme preset"),
+      paletteOverrides: z.record(z.unknown()).optional().describe("Custom hex color overrides"),
+    },
+    async (args) => {
+      const result = await handlers.createMekkoSlide(args as unknown as import("./tools.js").CreateMekkoSlideInput);
+      return {
+        content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+        isError: result.isError,
+      };
+    }
+  );
+
+  server.tool(
+    "create_gantt_slide",
+    "Read an Excel task schedule table, build a Gantt timeline chart with anchored milestones, validate SceneGraph, render PowerPoint slide (.pptx), and register link",
+    {
+      xlsxPath: z.string().describe("Path to source Excel (.xlsx) file"),
+      sheet: z.string().describe("Worksheet name"),
+      range: z.string().describe("Cell range in A1 notation"),
+      pptxPath: z.string().describe("Output .pptx presentation path"),
+      slideIndex: z.number().optional().describe("0-based slide index"),
+      theme: z.enum(["consulting-navy", "slate-minimal", "warm-editorial"]).optional().describe("Named theme preset"),
+      paletteOverrides: z.record(z.unknown()).optional().describe("Custom hex color overrides"),
+    },
+    async (args) => {
+      const result = await handlers.createGanttSlide(args as unknown as import("./tools.js").CreateGanttSlideInput);
+      return {
+        content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+        isError: result.isError,
+      };
+    }
+  );
+
+  server.tool(
     "refresh_presentation",
     "Check linked charts in a PowerPoint presentation (.pptx) against current Excel source dataHash",
     {

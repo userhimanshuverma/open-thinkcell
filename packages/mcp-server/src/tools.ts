@@ -4,11 +4,19 @@ import { z } from "zod";
 import {
   type ChartLink,
   type WaterfallSpec,
+  type MekkoSpec,
+  type GanttSpec,
   ChartLinkSchema,
   ThemePresetNameSchema,
   PaletteOverridesSchema,
+  normalizeSyncStatus,
 } from "@open-thinkcell/contracts";
-import { buildSceneGraph, validateSceneGraph } from "@open-thinkcell/core";
+import {
+  buildSceneGraph,
+  validateSceneGraph,
+  buildMekkoSceneGraph,
+  buildGanttSceneGraph,
+} from "@open-thinkcell/core";
 import {
   renderSceneGraphToPptxBuffer,
   extractPptxMetadata,
@@ -17,6 +25,8 @@ import {
   inspectExcelWorkbook,
   readExcelRange,
   buildWaterfallSpecFromRange,
+  buildMekkoSpecFromRange,
+  buildGanttSpecFromRange,
 } from "./excel-reader.js";
 import { LinkCatalog } from "./link-catalog.js";
 
@@ -182,7 +192,7 @@ export class McpToolHandlers {
           version: 1,
         },
         sync: {
-          status: "in_sync",
+          status: "synced",
           autoSync: false,
           lastSyncedAt: new Date().toISOString(),
           pendingChanges: false,
@@ -199,6 +209,7 @@ export class McpToolHandlers {
           success: true,
           linkId,
           chartId: spec.id,
+          chartType: "waterfall",
           pptxPath: input.pptxPath,
           dataHash: rangeData.dataHash,
           stepCount: spec.steps.length,
@@ -209,6 +220,203 @@ export class McpToolHandlers {
       return {
         isError: true,
         error: "CREATE_SLIDE_ERROR",
+        message: err instanceof Error ? err.message : String(err),
+      };
+    }
+  }
+
+  public async createMekkoSlide(input: CreateMekkoSlideInput) {
+    if (!existsSync(input.xlsxPath)) {
+      return {
+        isError: true,
+        error: "FILE_NOT_FOUND",
+        message: `Source Excel file not found at ${input.xlsxPath}`,
+      };
+    }
+
+    try {
+      const rangeData = await readExcelRange(input.xlsxPath, input.sheet, input.range);
+      const spec = buildMekkoSpecFromRange(rangeData, undefined, {
+        theme: {
+          preset: input.theme ?? "consulting-navy",
+          paletteOverrides: input.paletteOverrides,
+        },
+      });
+
+      const scene = buildMekkoSceneGraph(spec);
+      const validation = validateSceneGraph(scene);
+
+      if (!validation.isValid) {
+        return {
+          isError: true,
+          error: "SCENE_GRAPH_INVALID",
+          message: `Mekko scene graph validation failed: ${validation.errors.join("; ")}`,
+        };
+      }
+
+      const pptxBuffer = await renderSceneGraphToPptxBuffer(scene, {
+        chartId: spec.id,
+        schemaVersion: "1.0",
+        dataHash: rangeData.dataHash,
+      });
+
+      const pptxDir = dirname(input.pptxPath);
+      if (!existsSync(pptxDir)) {
+        mkdirSync(pptxDir, { recursive: true });
+      }
+
+      writeFileSync(input.pptxPath, pptxBuffer);
+
+      const linkId = `link-${spec.id}`;
+      const chartLink: ChartLink = ChartLinkSchema.parse({
+        id: linkId,
+        source: {
+          type: "linked_excel",
+          workbookName: input.xlsxPath,
+          worksheet: input.sheet,
+          range: input.range,
+          dataHash: rangeData.dataHash,
+          lastExtractedAt: new Date().toISOString(),
+        },
+        presentation: {
+          presentationId: input.pptxPath,
+          slideId: `slide-${(input.slideIndex ?? 0) + 1}`,
+          shapeId: `open-thinkcell:chart:${spec.id}`,
+          slideIndex: input.slideIndex ?? 0,
+        },
+        chart: {
+          chartType: "mekko",
+          specSnapshot: spec,
+          version: 1,
+        },
+        sync: {
+          status: "synced",
+          autoSync: false,
+          lastSyncedAt: new Date().toISOString(),
+          pendingChanges: false,
+        },
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      });
+
+      this.catalog.upsertLink(chartLink, input.pptxPath);
+
+      return {
+        isError: false,
+        data: {
+          success: true,
+          linkId,
+          chartId: spec.id,
+          chartType: "mekko",
+          pptxPath: input.pptxPath,
+          dataHash: rangeData.dataHash,
+          columnsCount: spec.columns.length,
+          title: spec.title,
+        },
+      };
+    } catch (err) {
+      return {
+        isError: true,
+        error: "CREATE_MEKKO_ERROR",
+        message: err instanceof Error ? err.message : String(err),
+      };
+    }
+  }
+
+  public async createGanttSlide(input: CreateGanttSlideInput) {
+    if (!existsSync(input.xlsxPath)) {
+      return {
+        isError: true,
+        error: "FILE_NOT_FOUND",
+        message: `Source Excel file not found at ${input.xlsxPath}`,
+      };
+    }
+
+    try {
+      const rangeData = await readExcelRange(input.xlsxPath, input.sheet, input.range);
+      const spec = buildGanttSpecFromRange(rangeData, undefined, {
+        theme: {
+          preset: input.theme ?? "consulting-navy",
+          paletteOverrides: input.paletteOverrides,
+        },
+      });
+
+      const scene = buildGanttSceneGraph(spec);
+      const validation = validateSceneGraph(scene);
+
+      if (!validation.isValid) {
+        return {
+          isError: true,
+          error: "SCENE_GRAPH_INVALID",
+          message: `Gantt scene graph validation failed: ${validation.errors.join("; ")}`,
+        };
+      }
+
+      const pptxBuffer = await renderSceneGraphToPptxBuffer(scene, {
+        chartId: spec.id,
+        schemaVersion: "1.0",
+        dataHash: rangeData.dataHash,
+      });
+
+      const pptxDir = dirname(input.pptxPath);
+      if (!existsSync(pptxDir)) {
+        mkdirSync(pptxDir, { recursive: true });
+      }
+
+      writeFileSync(input.pptxPath, pptxBuffer);
+
+      const linkId = `link-${spec.id}`;
+      const chartLink: ChartLink = ChartLinkSchema.parse({
+        id: linkId,
+        source: {
+          type: "linked_excel",
+          workbookName: input.xlsxPath,
+          worksheet: input.sheet,
+          range: input.range,
+          dataHash: rangeData.dataHash,
+          lastExtractedAt: new Date().toISOString(),
+        },
+        presentation: {
+          presentationId: input.pptxPath,
+          slideId: `slide-${(input.slideIndex ?? 0) + 1}`,
+          shapeId: `open-thinkcell:chart:${spec.id}`,
+          slideIndex: input.slideIndex ?? 0,
+        },
+        chart: {
+          chartType: "gantt",
+          specSnapshot: spec,
+          version: 1,
+        },
+        sync: {
+          status: "synced",
+          autoSync: false,
+          lastSyncedAt: new Date().toISOString(),
+          pendingChanges: false,
+        },
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      });
+
+      this.catalog.upsertLink(chartLink, input.pptxPath);
+
+      return {
+        isError: false,
+        data: {
+          success: true,
+          linkId,
+          chartId: spec.id,
+          chartType: "gantt",
+          pptxPath: input.pptxPath,
+          dataHash: rangeData.dataHash,
+          tasksCount: spec.tasks.length,
+          milestonesCount: spec.milestones.length,
+          title: spec.title,
+        },
+      };
+    } catch (err) {
+      return {
+        isError: true,
+        error: "CREATE_GANTT_ERROR",
         message: err instanceof Error ? err.message : String(err),
       };
     }
@@ -258,7 +466,7 @@ export class McpToolHandlers {
         return {
           isError: false,
           data: {
-            status: "static_snapshot",
+            status: "detached",
             chartId: meta.chartId,
             sourceType: link.source.type,
             message: `Chart is in ${link.source.type} mode and does not track live changes.`,
@@ -268,7 +476,7 @@ export class McpToolHandlers {
 
       const workbookPath = link.source.workbookName;
       if (!workbookPath || !existsSync(workbookPath)) {
-        this.catalog.updateSyncStatus(link.id, "out_of_sync");
+        this.catalog.updateSyncStatus(link.id, "missing_source");
         return {
           isError: false,
           data: {
@@ -288,7 +496,7 @@ export class McpToolHandlers {
       const currentHash = currentRangeData.dataHash;
 
       if (previousHash === currentHash) {
-        this.catalog.updateSyncStatus(link.id, "in_sync");
+        this.catalog.updateSyncStatus(link.id, "synced");
         return {
           isError: false,
           data: {
@@ -300,7 +508,7 @@ export class McpToolHandlers {
         };
       }
 
-      this.catalog.updateSyncStatus(link.id, "out_of_sync");
+      this.catalog.updateSyncStatus(link.id, "stale");
       return {
         isError: false,
         data: {
@@ -323,9 +531,16 @@ export class McpToolHandlers {
   public listLinks(input: ListLinksInput) {
     try {
       const links = this.catalog.listLinks(input.pptxPath);
+      const normalized = links.map((link) => ({
+        ...link,
+        sync: {
+          ...link.sync,
+          status: normalizeSyncStatus(link.sync.status),
+        },
+      }));
       return {
         isError: false,
-        data: links,
+        data: normalized,
       };
     } catch (err) {
       return {

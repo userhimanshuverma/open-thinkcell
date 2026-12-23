@@ -1,0 +1,46 @@
+{
+  "id": "global-smartphone-mekko",
+  "chartType": "mekko",
+  "title": "Global Smartphone Market Share by Region",
+  "subtitle": "Market volume in millions of units (width) and brand share % (height)",
+  "columns": [
+    {
+      "id": "region-na",
+      "label": "North America",
+      "widthValue": 120,
+      "segments": [
+        { "id": "brand-a", "label": "Brand A", "value": 60, "colorToken": "#0F2C59" },
+        { "id": "brand-b", "label": "Brand B", "value": 40, "colorToken": "#0D9488" },
+        { "id": "brand-c", "label": "Others", "value": 20, "colorToken": "#475569" }
+      ]
+    },
+    {
+      "id": "region-eu",
+      "label": "Europe",
+      "widthValue": 80,
+      "segments": [
+        { "id": "brand-a", "label": "Brand A", "value": 30, "colorToken": "#0F2C59" },
+        { "id": "brand-b", "label": "Brand B", "value": 35, "colorToken": "#0D9488" },
+        { "id": "brand-c", "label": "Others", "value": 15, "colorToken": "#475569" }
+      ]
+    },
+    {
+      "id": "region-apac",
+      "label": "APAC",
+      "widthValue": 200,
+      "segments": [
+        { "id": "brand-a", "label": "Brand A", "value": 50, "colorToken": "#0F2C59" },
+        { "id": "brand-b", "label": "Brand B", "value": 70, "colorToken": "#0D9488" },
+        { "id": "brand-c", "label": "Others", "value": 80, "colorToken": "#475569" }
+      ]
+    }
+  ],
+  "options": {
+    "mode": "100percent",
+    "columnGap": 4,
+    "showLabels": true,
+    "theme": {
+      "preset": "consulting-navy"
+    }
+  }
+}

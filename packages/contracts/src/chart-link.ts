@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { WaterfallSpecSchema } from "./chart-spec.js";
+import { MekkoSpecSchema } from "./mekko-spec.js";
+import { GanttSpecSchema } from "./gantt-spec.js";
 
 export const ChartLinkSourceTypeSchema = z.enum([
   "linked_excel",
@@ -30,24 +32,43 @@ export const ChartLinkPresentationSchema = z.object({
 });
 export type ChartLinkPresentation = z.infer<typeof ChartLinkPresentationSchema>;
 
+export const ChartSpecSnapshotSchema = z.union([
+  WaterfallSpecSchema,
+  MekkoSpecSchema,
+  GanttSpecSchema,
+]);
+export type ChartSpecSnapshot = z.infer<typeof ChartSpecSnapshotSchema>;
+
 export const ChartLinkChartSchema = z.object({
-  chartType: z.literal("waterfall").default("waterfall"),
-  specSnapshot: WaterfallSpecSchema,
+  chartType: z.enum(["waterfall", "mekko", "gantt"]).default("waterfall"),
+  specSnapshot: ChartSpecSnapshotSchema,
   version: z.number().int().nonnegative().default(1),
   metadata: z.record(z.unknown()).optional(),
 });
 export type ChartLinkChart = z.infer<typeof ChartLinkChartSchema>;
 
 export const ChartLinkSyncStatusSchema = z.enum([
+  "synced",
+  "stale",
+  "modified_downstream",
+  "conflict",
+  "missing_source",
+  "detached",
   "in_sync",
   "out_of_sync",
-  "detached",
-  "conflict",
 ]);
 export type ChartLinkSyncStatus = z.infer<typeof ChartLinkSyncStatusSchema>;
 
+export function normalizeSyncStatus(
+  status: string
+): "synced" | "stale" | "modified_downstream" | "conflict" | "missing_source" | "detached" {
+  if (status === "in_sync") return "synced";
+  if (status === "out_of_sync") return "stale";
+  return status as "synced" | "stale" | "modified_downstream" | "conflict" | "missing_source" | "detached";
+}
+
 export const ChartLinkSyncSchema = z.object({
-  status: ChartLinkSyncStatusSchema.default("in_sync"),
+  status: ChartLinkSyncStatusSchema.default("synced"),
   autoSync: z.boolean().default(false),
   lastSyncedAt: z.string().datetime().optional(),
   pendingChanges: z.boolean().default(false),

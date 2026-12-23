@@ -181,12 +181,14 @@ describe("SVG Renderer: Full SceneGraph & Fixture Rendering", () => {
     const fixturesDir = resolve(__dirname, "../fixtures");
 
     const results = renderFixtures(fixturesDir, artifactsDir);
-    expect(results.length).toBe(3);
+    expect(results.length).toBe(5);
 
     const names = results.map((r) => r.fixture);
     expect(names).toContain("waterfall-calculated.json");
     expect(names).toContain("waterfall-checkpoint.json");
     expect(names).toContain("waterfall-cagr.json");
+    expect(names).toContain("mekko.json");
+    expect(names).toContain("gantt.json");
 
     for (const res of results) {
       expect(existsSync(res.outputPath)).toBe(true);

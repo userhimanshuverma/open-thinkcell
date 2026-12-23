@@ -216,7 +216,7 @@ describe("PPTX Renderer: Buffer Generation & OOXML Post-Processing", () => {
     const artifactsDir = resolve(__dirname, "../artifacts/pptx");
 
     const results = await renderPptxFixtures(fixturesDir, artifactsDir);
-    expect(results.length).toBe(3);
+    expect(results.length).toBe(5);
 
     for (const res of results) {
       expect(existsSync(res.outputPath)).toBe(true);

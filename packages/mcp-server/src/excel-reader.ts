@@ -5,6 +5,10 @@ import {
   type WaterfallSpec,
   type WaterfallStep,
   WaterfallSpecSchema,
+  type MekkoSpec,
+  MekkoSpecSchema,
+  type GanttSpec,
+  GanttSpecSchema,
 } from "@open-thinkcell/contracts";
 
 export interface ParsedA1Range {
@@ -312,4 +316,147 @@ export function buildWaterfallSpecFromRange(
   };
 
   return WaterfallSpecSchema.parse(rawSpec);
+}
+
+export function buildMekkoSpecFromRange(
+  rangeData: ExcelRangeData,
+  chartId?: string,
+  overrides?: Partial<MekkoSpec>
+): MekkoSpec {
+  const { headers, rows } = rangeData;
+  if (rows.length === 0 || headers.length < 2) {
+    throw new Error(`Insufficient matrix data in range ${rangeData.range} for Mekko chart`);
+  }
+
+  // Column headers start from index 1 (index 0 is row category label e.g. "Segment")
+  const columnLabels = headers.slice(1);
+  const columnCount = columnLabels.length;
+
+  // Initialize columns
+  const columns = columnLabels.map((colLabel, cIdx) => {
+    const colId = `col-${cIdx + 1}-${colLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+    return {
+      id: colId,
+      label: colLabel,
+      widthValue: 0,
+      segments: [] as Array<{ id: string; label: string; value: number }>,
+    };
+  });
+
+  for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+    const row = rows[rIdx];
+    const segLabel = String(row[0] ?? `Segment ${rIdx + 1}`);
+
+    for (let cIdx = 0; cIdx < columnCount; cIdx++) {
+      const rawVal = row[cIdx + 1];
+      const numVal = Math.max(0, typeof rawVal === "number" ? rawVal : parseFloat(String(rawVal ?? 0)) || 0);
+
+      columns[cIdx].segments.push({
+        id: `seg-${rIdx + 1}-${segLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+        label: segLabel,
+        value: numVal,
+      });
+      columns[cIdx].widthValue += numVal;
+    }
+  }
+
+  // Ensure positive widthValue
+  columns.forEach((col) => {
+    if (col.widthValue <= 0) col.widthValue = 100;
+  });
+
+  const rawSpec = {
+    id: chartId ?? overrides?.id ?? `mekko-${Date.now()}`,
+    chartType: "mekko" as const,
+    title: overrides?.title ?? `${rangeData.sheet} Market Share`,
+    subtitle: overrides?.subtitle,
+    columns: overrides?.columns ?? columns,
+    options: overrides?.options ?? { mode: "100percent", columnGap: 4, showLabels: true },
+    theme: overrides?.theme,
+    metadata: {
+      sourceSheet: rangeData.sheet,
+      sourceRange: rangeData.range,
+      dataHash: rangeData.dataHash,
+      ...overrides?.metadata,
+    },
+  };
+
+  return MekkoSpecSchema.parse(rawSpec);
+}
+
+export function buildGanttSpecFromRange(
+  rangeData: ExcelRangeData,
+  chartId?: string,
+  overrides?: Partial<GanttSpec>
+): GanttSpec {
+  const { rows } = rangeData;
+  if (rows.length === 0) {
+    throw new Error(`No task rows found in range ${rangeData.range} for Gantt chart`);
+  }
+
+  const tasks: Array<{ id: string; label: string; start: number; end: number; progress?: number; category?: string }> = [];
+  const milestones: Array<{ id: string; label: string; position: number }> = [];
+
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    const rawLabel = String(row[0] ?? `Task ${i + 1}`);
+    const startVal = Math.max(0, parseFloat(String(row[1] ?? 0)) || 0);
+    const endVal = Math.max(startVal, parseFloat(String(row[2] ?? startVal)) || startVal);
+    const progressVal = row[3] !== null && row[3] !== undefined ? parseFloat(String(row[3])) : undefined;
+    const categoryVal = row[4] ? String(row[4]) : undefined;
+
+    const isMilestone =
+      /\[milestone\]|^ms-|^milestone/i.test(rawLabel) ||
+      (startVal === endVal && (row[2] === null || row[2] === undefined));
+
+    const cleanLabel = rawLabel.replace(/^\[milestone\]\s*/i, "");
+    const id = `item-${i + 1}-${cleanLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+    if (isMilestone) {
+      milestones.push({
+        id,
+        label: cleanLabel,
+        position: startVal,
+      });
+    } else {
+      tasks.push({
+        id,
+        label: cleanLabel,
+        start: startVal,
+        end: endVal,
+        progress: typeof progressVal === "number" && !Number.isNaN(progressVal) ? Math.min(1, Math.max(0, progressVal)) : undefined,
+        category: categoryVal,
+      });
+    }
+  }
+
+  // Ensure at least one task
+  if (tasks.length === 0) {
+    tasks.push({
+      id: "task-1",
+      label: "Initial Phase",
+      start: 0,
+      end: 10,
+    });
+  }
+
+  const rawSpec = {
+    id: chartId ?? overrides?.id ?? `gantt-${Date.now()}`,
+    chartType: "gantt" as const,
+    title: overrides?.title ?? `${rangeData.sheet} Schedule`,
+    subtitle: overrides?.subtitle,
+    tasks: overrides?.tasks ?? tasks,
+    milestones: overrides?.milestones ?? milestones,
+    dependencies: overrides?.dependencies ?? [],
+    options: overrides?.options ?? { timeUnit: "weeks", rowHeight: 28 },
+    theme: overrides?.theme,
+    metadata: {
+      sourceSheet: rangeData.sheet,
+      sourceRange: rangeData.range,
+      dataHash: rangeData.dataHash,
+      ...overrides?.metadata,
+    },
+  };
+
+  return GanttSpecSchema.parse(rawSpec);
 }
