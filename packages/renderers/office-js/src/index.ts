@@ -1,2 +1,1 @@
-// Placeholder for Office.js renderer
-export {};
+export * from "./office-adapter.js";

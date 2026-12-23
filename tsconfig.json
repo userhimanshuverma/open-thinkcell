@@ -3,14 +3,20 @@
   "compilerOptions": {
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "baseUrl": ".",
     "paths": {
       "@open-thinkcell/contracts": ["packages/contracts/src/index.ts"],
       "@open-thinkcell/core": ["packages/core/src/index.ts"],
       "@open-thinkcell/renderer-svg": ["packages/renderers/svg/src/index.ts"],
       "@open-thinkcell/renderer-pptx": ["packages/renderers/pptx/src/index.ts"],
+      "@open-thinkcell/renderer-office-js": ["packages/renderers/office-js/src/index.ts"],
+      "@open-thinkcell/office-addin-shared": ["packages/office-addin/shared/src/index.ts"],
+      "@open-thinkcell/office-addin-excel": ["packages/office-addin/excel/src/index.ts"],
+      "@open-thinkcell/office-addin-powerpoint": ["packages/office-addin/powerpoint/src/index.ts"],
       "@open-thinkcell/mcp-server": ["packages/mcp-server/src/index.ts"]
     }
   },
-  "include": ["tests/**/*", "fixtures/**/*", "packages/*/src/**/*", "packages/renderers/*/src/**/*"]
+  "include": ["tests/**/*", "fixtures/**/*", "packages/*/src/**/*", "packages/renderers/*/src/**/*", "packages/office-addin/*/src/**/*"]
 }

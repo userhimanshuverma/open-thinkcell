@@ -1,2 +1,1 @@
-// Placeholder for Excel Office Add-in
-export {};
+export * from "./excel-adapter.js";
