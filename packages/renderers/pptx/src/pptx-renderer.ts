@@ -293,19 +293,21 @@ export async function renderSceneGraphToPptxBuffer(
   const shapeMetadataList: PptxNodeMetadataEntry[] = [];
 
   function traverseNode(node: SceneNode): void {
-    shapeMetadataList.push(extractNodeMetadata(node));
-
     switch (node.type) {
       case "rect":
+        shapeMetadataList.push(extractNodeMetadata(node));
         addRectShape(slide, pres, node);
         break;
       case "line":
+        shapeMetadataList.push(extractNodeMetadata(node));
         addLineShape(slide, pres, node);
         break;
       case "text":
+        shapeMetadataList.push(extractNodeMetadata(node));
         addTextShape(slide, node);
         break;
       case "arrow":
+        shapeMetadataList.push(extractNodeMetadata(node));
         addArrowShape(slide, pres, node);
         break;
       case "group":
